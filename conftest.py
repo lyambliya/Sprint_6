@@ -11,9 +11,8 @@ def driver():
     chrome_options.add_argument("--disable-extensions")
     chrome_options.add_argument("--disable-notifications")
     chrome_options.add_argument("--disable-popup-blocking")
-    chrome_options.add_argument("--window-size=1920,1080")  # Фиксированный размер окна
+    chrome_options.add_argument("--window-size=1920,1080")  
     
-    # Включаем логирование
     chrome_options.set_capability('goog:loggingPrefs', {'browser': 'ALL'})
     
     driver = webdriver.Chrome(
@@ -25,7 +24,6 @@ def driver():
     
     yield driver
     
-    # Сохраняем логи перед выходом
     try:
         logs = driver.get_log('browser')
         with open('browser_logs.txt', 'w', encoding='utf-8') as f:

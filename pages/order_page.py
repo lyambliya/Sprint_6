@@ -1,9 +1,11 @@
-from .base_page import BasePage
-from .locators import OrderPageLocators, MainPageLocators
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
+import allure
+from .base_page import BasePage
+from locators import OrderPageLocators, MainPageLocators
 
 class OrderPage(BasePage):
+    @allure.step("Закрываем баннер куки")
     def close_cookie_banner(self):
         try:
             cookie_button = self.driver.find_element(*MainPageLocators.COOKIE_BANNER)
@@ -12,6 +14,7 @@ class OrderPage(BasePage):
         except:
             pass
 
+    @allure.step("Заполняем первую форму заказа")
     def fill_first_form(self, name, lastname, address, metro_station, phone):
         self.close_cookie_banner()
         
@@ -34,6 +37,7 @@ class OrderPage(BasePage):
         
         return True
 
+    @allure.step("Заполняем вторую форму заказа")
     def fill_second_form(self, date, rental_period, color_index, comment):
         date_input = self.driver.find_element(*OrderPageLocators.DATE_INPUT)
         date_input.clear()
@@ -61,6 +65,7 @@ class OrderPage(BasePage):
         
         return True
 
+    @allure.step("Проверяем отображение модального окна подтверждения заказа")
     def is_order_confirmation_displayed(self):
         try:
             confirm_modal = self.wait.until(
